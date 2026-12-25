@@ -46,6 +46,51 @@ show ip protocols
 ping 192.168.2.10
 
 
+exec
+R0
+enable
+configure terminal
+
+interface gigabitEthernet 0/1
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+
+interface gigabitEthernet 0/0
+ip address 10.0.0.1 255.255.255.252
+no shutdown
+exit
+
+router rip
+version 2
+no auto-summary
+network 192.168.1.0
+network 10.0.0.0
+end
+
+R1
+enable
+configure terminal
+
+interface gigabitEthernet 0/0
+ip address 192.168.2.1 255.255.255.0
+no shutdown
+exit
+
+interface gigabitEthernet 0/1
+ip address 10.0.0.2 255.255.255.252
+no shutdown
+exit
+
+router rip
+version 2
+no auto-summary
+network 192.168.2.0
+network 10.0.0.0
+end
+
+
+
 
 R0# show ip route
 R 192.168.2.0/24 [120/1] via 10.0.0.2
